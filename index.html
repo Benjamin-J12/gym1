@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bulldog Gym 16ka | Mladá Boleslav</title>
+  <!-- Google Fonts: Barlow Condensed (ostré sportovní nadpisy) a DM Sans (čistý text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Zamykací obrazovka */
+#lockScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #f4f3ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lock-box {
+  background: #ffffff;
+  border: 2px solid #111111;
+  padding: 40px 32px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 6px 6px 0 #111111;
+}
+
+.lock-box h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2rem;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.lock-box p {
+  color: #555555;
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+.lock-box input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #111111;
+  font-size: 1rem;
+  margin-bottom: 12px;
+  outline: none;
+}
+
+.lock-box button {
+  width: 100%;
+  padding: 12px;
+  background: #111111;
+  color: #ffffff;
+  border: 2px solid #111111;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.lock-box button:hover {
+  background: #d92525;
+  border-color: #d92525;
+}
+
+#lockError {
+  color: #d92525;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 12px;
+  display: none;
+}  /* konecccc */
+    /* =========================================
+       1. BAREVNÁ PALETA (Světlý editorial styl)
+       ========================================= */
+    :root {
+      --bg: #f4f3ef;         /* Off-white / světlý beton */
+      --paper: #ffffff;      /* Čistě bílá pro karty/boxy */
+      --ink: #111111;        /* Hlavní černá */
+      --muted: #555555;      /* Sekundární šedá */
+      --red: #d92525;        /* Akcent červená (z rozvrhu a ceníku) */
+      --gold: #c59624;       /* Zlatá (VIP permanentka) */
+      --green: #16a34a;      /* Zelená (Volné hodiny) */
+      --border: 2px solid #111111;
+      --border-thin: 1px solid #d4d2cb;
+      --font-head: 'Barlow Condensed', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --max-w: 1240px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================
+       2. HORNÍ LIŠTA (NAVIGACE)
+       ========================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg);
+      border-bottom: var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      background: var(--red);
+      color: #fff;
+      padding: 2px 8px;
+      font-size: 1.1rem;
+      line-height: 1.2;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    nav a {
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 3px;
+      background: var(--red);
+      transition: width 0.2s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .menu-btn {
+      display: none;
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+
+    /* =========================================
+   HERO SLIDESHOW (6s přepínání)
+   ========================================= */
+.hero-slider {
+  position: relative;
+  height: calc(100vh - 76px); /* Přes celou obrazovku pod horní lištou */
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  border-bottom: var(--border);
+  background: #111111;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+  z-index: 1;
+}
+
+.hero-slide.active {
+  opacity: 1;
+}
+
+/* Tmavý filtr přes fotky, aby byl text vždycky perfektně čitelný */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  color: #ffffff;
+  max-width: 820px;
+  padding: 0 24px;
+}
+
+.hero-content h1 {
+  font-family: var(--font-head);
+  font-size: clamp(3.5rem, 9vw, 6.5rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  margin-bottom: 16px;
+}
+
+.hero-content p {
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  font-weight: 500;
+  color: #ffffff56;
+  margin-bottom: 32px;
+}
+.hero-subtitle {
+  display: block;
+  font-family: var(--font-head);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+
+.hero-content .btn-row {
+  justify-content: center;
+}
+    /* =========================================
+       4. OBECNÉ SEKCE
+       ========================================= */
+    section {
+      padding: 72px 0;
+      border-bottom: var(--border);
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .sec-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 0.95;
+    }
+
+    .sec-badge {
+      font-family: var(--font-head);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 1rem;
+      border: var(--border);
+      background: var(--red);
+      color: #fff;
+      padding: 6px 14px;
+    }
+
+    /* =========================================
+       5. ROZVRH (KOMPLETNÍ MATICE PO–NE)
+       ========================================= */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border);
+      background: var(--paper);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th, td {
+      padding: 16px;
+      text-align: center;
+      border-bottom: var(--border-thin);
+      border-right: var(--border-thin);
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    thead th {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--ink);
+      color: #fff;
+      border-right: 1px solid #333;
+    }
+
+    thead th.col-free {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .day-cell {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-align: left;
+      background: #efede7;
+      width: 140px;
+    }
+
+    .time-pill {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      border: 1.5px solid var(--ink);
+      background: #fff;
+    }
+
+    .time-pill.fight {
+      background: #fee2e2;
+      border-color: var(--red);
+      color: #991b1b;
+    }
+
+    .time-pill.free {
+      background: #dcfce7;
+      border-color: var(--green);
+      color: #166534;
+    }
+
+    .empty {
+      color: #c2c0b8;
+      font-weight: 700;
+    }
+
+
+    /* Přepínače dnů pro mobil (na PC skryté) */
+.mobile-tabs {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .table-wrap {
+    display: none; /* Schová širokou tabulku */
+  }
+
+  .mobile-tabs {
+    display: block;
+  }
+
+  .tab-buttons {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+
+  .tab-btn {
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 10px 0;
+    background: var(--paper);
+    border: var(--border);
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .tab-btn.active {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .tab-panel {
+    display: none;
+    background: var(--paper);
+    border: var(--border);
+    padding: 20px;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  .tab-panel h3 {
+    font-family: var(--font-head);
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    border-bottom: var(--border);
+    padding-bottom: 6px;
+  }
+
+  .tab-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: var(--border-thin);
+  }
+
+  .tab-row:last-child {
+    border-bottom: none;
+  }
+
+  .tab-name {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .tab-time {
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 4px 10px;
+    border: 1.5px solid var(--ink);
+  }
+
+  .tab-time.fight {
+    background: #fee2e2;
+    border-color: var(--red);
+    color: #991b1b;
+  }
+
+  .tab-time.free {
+    background: #dcfce7;
+    border-color: var(--green);
+    color: #166534;
+  }
+}
+
+    /* =========================================
+       6. TRÉNINKY (GRID 2x2 S TVRDÝMI HRANAMI)
+       ========================================= */
+    .trainings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: var(--border);
+      border-left: var(--border);
+    }
+
+    .training-card {
+      background: var(--paper);
+      padding: 36px;
+      border-right: var(--border);
+      border-bottom: var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .training-num {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .training-card h3 {
+      font-family: var(--font-head);
+      font-size: 2.2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .training-card p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .training-meta {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding-top: 14px;
+      border-top: var(--border-thin);
+    }
+
+    /* =========================================
+       7. CENÍK (DOSPĚLÍ, MLÁDEŽ, VIP)
+       ========================================= */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .price-box {
+      background: var(--paper);
+      border: var(--border);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-box.vip {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 8px 8px 0 var(--gold);
+    }
+
+    .price-label {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    .price-box.vip .price-label {
+      color: #facc15;
+    }
+
+    .price-amount {
+      font-family: var(--font-head);
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .price-amount small {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .price-box.vip .price-amount {
+      color: #facc15;
+    }
+
+    .price-box.vip .price-amount small {
+      color: #d4d4d4;
+    }
+
+    .price-note {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: var(--border-thin);
+    }
+
+    .price-box.vip .price-note {
+      color: #e5e5e5;
+      border-top-color: #333;
+    }
+
+    /* =========================================
+       8. TRENÉŘI (PLACEHOLDER PRO DATA)
+       ========================================= */
+    .coaches-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .coach-card {
+      background: var(--paper);
+      border: var(--border);
+    }
+
+    .coach-photo {
+      aspect-ratio: 4 / 3;
+      background: #e5e3dc;
+      border-bottom: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-head);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #777;
+      letter-spacing: 0.06em;
+    }
+
+    .coach-info {
+      padding: 20px;
+    }
+
+    .coach-info h3 {
+      font-family: var(--font-head);
+      font-size: 1.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .coach-role {
+      font-family: var(--font-head);
+      color: var(--red);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .coach-info p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* =========================================
+       9. KONTAKTY
+       ========================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      border: var(--border);
+      background: var(--paper);
+    }
+
+    .contact-details {
+      padding: 40px;
+      border-right: var(--border);
+    }
+
+    .contact-row {
+      margin-bottom: 24px;
+    }
+
+    .contact-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-row strong {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
+
+    .map-embed {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      border: none;
+      display: block;
+    }
+
+    footer {
+      padding: 32px 0;
+      font-family: var(--font-head);
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* =========================================
+       10. RESPONZIVITA
+       ========================================= */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .trainings-grid,
+      .pricing-grid,
+      .coaches-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand span {
+    display: none;
+  }
+      .hero-side {
+        border-left: none;
+        padding-left: 0;
+        border-top: var(--border);
+        padding-top: 24px;
+      }
+
+      .contact-details {
+        border-right: none;
+        border-bottom: var(--border);
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: var(--border);
+        padding: 24px;
+      }
+
+      nav.open {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+    }
+    @media (max-width: 900px) {
+  .hero-slide {
+    background-size: cover;
+    background-position: center center;
+  }
+
+  .hero-slide:nth-child(1) { background-image: url('fotka1-mobil.jpg') !important; }
+  .hero-slide:nth-child(2) { background-image: url('fotka2-mobil.jpg') !important; }
+  .hero-slide:nth-child(3) { background-image: url('fotka3-mobil.jpg') !important; }
+  .hero-slide:nth-child(4) { background-image: url('fotka4-mobil.jpg') !important; }
+  .hero-slide:nth-child(5) { background-image: url('fotka5-mobil.jpg') !important; }
+}
+  </style>
+</head>
+<body>
+     
+
+
+    <div id="lockScreen">
+  <div class="lock-box">
+    <h2>Soukromý náhled</h2>
+    <p>Pro zobrazení návrhu webu Bulldog Gym 16ka zadej heslo.</p>
+    <input type="password" id="lockInput" placeholder="Zadej heslo..." />
+    <button onclick="checkPassword()">Odemknout</button>
+    <div id="lockError">Špatné heslo, zkus to znovu.</div>
+  </div>
+</div>
+
+
+
+
+  <!-- HORNÍ LIŠTA -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">Bulldog Gym <span>Czech Fighters Team</span></a>
+
+      <nav id="navMenu">
+        <ul>
+          <li><a href="#rozvrh">Rozvrh</a></li>
+          <li><a href="#treninky">Tréninky</a></li>
+          <li><a href="#cenik">Ceník</a></li>
+          <li><a href="#kontakty">Kontakty</a></li>
+          <li><a href="#treneri">Trenéři</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-btn" id="menuBtn">Menu</button>
+    </div>
+  </header>
+
+  <!-- ÚVOD -->
+
+<section class="hero-slider">
+  <!-- Fotky ze slideshow (každých 6 s) -->
+  <div class="hero-slide active" style="background-image: url('fotka1.jpg');"></div>
+  <div class="hero-slide" style="background-image: url('fotka2.jpg');"></div>
+  <div class="hero-slide" style="background-image: url('fotka3.jpg');"></div>
+  <div class="hero-slide" style="background-image: url('fotka4.jpg');"></div>
+  <div class="hero-slide" style="background-image: url('fotka5.jpg');"></div>
+
+  <!-- Tmavý filtr -->
+  <div class="hero-overlay"></div>
+
+  <!-- Text uprostřed -->
+  <div class="hero-content">
+  <span class="hero-subtitle">Czech Fighters Team</span>
+  <h1>Bulldog Gym</h1>
+  <p>We start where others finish</p>
+</div>
+</section>
+  <!-- ROZVRH -->
+  <section id="rozvrh">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">Rozvrh hodin</h2>
+        <span class="sec-badge">Platný od 31. 8. 2026</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Den</th>
+              <th>Muay Thai / K1</th>
+              <th>MMA</th>
+              <th>Boxing</th>
+              <th class="col-free">Volné hodiny</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="day-cell">Pondělí</td>
+              <td><span class="time-pill fight">16:00 – 17:00</span></td>
+              <td><span class="time-pill fight">17:00 – 18:00</span></td>
+              <td><span class="time-pill fight">18:00 – 19:30</span></td>
+              <td><span class="time-pill free">8:00 – 11:00</span></td>
+            </tr>
+            <tr>
+              <td class="day-cell">Úterý</td>
+              <td class="empty">—</td>
+              <td class="empty">—</td>
+              <td class="empty">—</td>
+              <td><span class="time-pill free">15:00 – 19:00</span></td>
+            </tr>
+            <tr>
+              <td class="day-cell">Středa</td>
+              <td><span class="time-pill fight">16:00 – 17:00</span></td>
+              <td><span class="time-pill fight">17:00 – 18:00</span></td>
+              <td><span class="time-pill fight">18:00 – 19:30</span></td>
+              <td><span class="time-pill free">8:00 – 11:00</span></td>
+            </tr>
+            <tr>
+              <td class="day-cell">Čtvrtek</td>
+              <td class="empty">—</td>
+              <td class="empty">—</td>
+              <td class="empty">—</td>
+              <td><span class="time-pill free">15:00 – 19:00</span></td>
+            </tr>
+            <tr>
+              <td class="day-cell">Pátek</td>
+              <td><span class="time-pill fight">16:00 – 17:00</span></td>
+              <td><span class="time-pill fight">17:00 – 18:00</span></td>
+              <td><span class="time-pill fight">18:00 – 19:30</span></td>
+              <td><span class="time-pill free">8:00 – 11:00</span></td>
+            </tr>
+            <tr>
+              <td class="day-cell">Sobota</td>
+              <td class="empty">—</td>
+              <td class="empty">—</td>
+              <td class="empty">—</td>
+              <td><span class="time-pill free">9:00 – 11:00</span></td>
+            </tr>
+            <tr>
+              <td class="day-cell">Neděle</td>
+              <td class="empty">—</td>
+              <td class="empty">—</td>
+              <td class="empty">—</td>
+              <td><span class="time-pill free">16:00 – 19:00</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mobile-tabs">
+  <div class="tab-buttons">
+    <button class="tab-btn active" data-day="po">Po</button>
+    <button class="tab-btn" data-day="ut">Út</button>
+    <button class="tab-btn" data-day="st">St</button>
+    <button class="tab-btn" data-day="ct">Čt</button>
+    <button class="tab-btn" data-day="pa">Pá</button>
+    <button class="tab-btn" data-day="so">So</button>
+    <button class="tab-btn" data-day="ne">Ne</button>
+  </div>
+
+  <div class="tab-panel active" id="day-po">
+    <h3>Pondělí</h3>
+    <div class="tab-row"><span class="tab-name">Volné hodiny</span><span class="tab-time free">8:00 – 11:00</span></div>
+    <div class="tab-row"><span class="tab-name">Muay Thai / K1</span><span class="tab-time fight">16:00 – 17:00</span></div>
+    <div class="tab-row"><span class="tab-name">MMA</span><span class="tab-time fight">17:00 – 18:00</span></div>
+    <div class="tab-row"><span class="tab-name">Boxing</span><span class="tab-time fight">18:00 – 19:30</span></div>
+  </div>
+
+  <div class="tab-panel" id="day-ut">
+    <h3>Úterý</h3>
+    <div class="tab-row"><span class="tab-name">Volné hodiny</span><span class="tab-time free">15:00 – 19:00</span></div>
+  </div>
+
+  <div class="tab-panel" id="day-st">
+    <h3>Středa</h3>
+    <div class="tab-row"><span class="tab-name">Volné hodiny</span><span class="tab-time free">8:00 – 11:00</span></div>
+    <div class="tab-row"><span class="tab-name">Muay Thai / K1</span><span class="tab-time fight">16:00 – 17:00</span></div>
+    <div class="tab-row"><span class="tab-name">MMA</span><span class="tab-time fight">17:00 – 18:00</span></div>
+    <div class="tab-row"><span class="tab-name">Boxing</span><span class="tab-time fight">18:00 – 19:30</span></div>
+  </div>
+
+  <div class="tab-panel" id="day-ct">
+    <h3>Čtvrtek</h3>
+    <div class="tab-row"><span class="tab-name">Volné hodiny</span><span class="tab-time free">15:00 – 19:00</span></div>
+  </div>
+
+  <div class="tab-panel" id="day-pa">
+    <h3>Pátek</h3>
+    <div class="tab-row"><span class="tab-name">Volné hodiny</span><span class="tab-time free">8:00 – 11:00</span></div>
+    <div class="tab-row"><span class="tab-name">Muay Thai / K1</span><span class="tab-time fight">16:00 – 17:00</span></div>
+    <div class="tab-row"><span class="tab-name">MMA</span><span class="tab-time fight">17:00 – 18:00</span></div>
+    <div class="tab-row"><span class="tab-name">Boxing</span><span class="tab-time fight">18:00 – 19:30</span></div>
+  </div>
+
+  <div class="tab-panel" id="day-so">
+    <h3>Sobota</h3>
+    <div class="tab-row"><span class="tab-name">Volné hodiny</span><span class="tab-time free">9:00 – 11:00</span></div>
+  </div>
+
+  <div class="tab-panel" id="day-ne">
+    <h3>Neděle</h3>
+    <div class="tab-row"><span class="tab-name">Volné hodiny</span><span class="tab-time free">16:00 – 19:00</span></div>
+  </div>
+</div>
+    </div>
+  </section>
+
+  <!-- TRÉNINKY -->
+  <section id="treninky">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">Tréninky</h2>
+      </div>
+
+      <div class="trainings-grid">
+        <article class="training-card">
+          <div>
+            <span class="training-num">01 / Postoj</span>
+            <h3>Muay Thai / K1</h3>
+            <p>Thajský box a K1 zaměřené na techniku úderů, kopů, kolen a celkovou bojovou kondici. Nábor probíhá po celý rok.</p>
+          </div>
+          <div class="training-meta">Po / St / Pá · 16:00 – 17:00</div>
+        </article>
+
+        <article class="training-card">
+          <div>
+            <span class="training-num">02 / Komplexní boj</span>
+            <h3>MMA</h3>
+            <p>Smíšená bojová umění kombinující práci v postoji, na pletivu i na zemi.</p>
+          </div>
+          <div class="training-meta">Po / St / Pá · 17:00 – 18:00</div>
+        </article>
+
+        <article class="training-card">
+          <div>
+            <span class="training-num">03 / Ruce</span>
+            <h3>Boxing</h3>
+            <p>Klasický box – práce nohou, obrana, kombinace, pytle a kondiční dril.</p>
+          </div>
+          <div class="training-meta">Po / St / Pá · 18:00 – 19:30</div>
+        </article>
+
+        <article class="training-card">
+          <div>
+            <span class="training-num">04 / Vlastní trénink</span>
+            <h3>Volné hodiny</h3>
+            <p>Prostor pro individuální trénink, lapování, pytel nebo posilování mimo vedené lekce.</p>
+          </div>
+          <div class="training-meta">Po–Ne dle rozvrhu</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CENÍK -->
+  <section id="cenik">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">Ceník</h2>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-box">
+          <div>
+            <div class="price-label">Dospělí</div>
+            <div class="price-amount">200 Kč <small>/ vstup</small></div>
+          </div>
+          <div class="price-note">Jednorázový vstup na trénink nebo volnou hodinu.</div>
+        </div>
+
+        <div class="price-box">
+          <div>
+            <div class="price-label">Mládež do 16 let</div>
+            <div class="price-amount">150 Kč <small>/ vstup</small></div>
+          </div>
+          <div class="price-note">Zvýhodněné jednorázové vstupné pro mladší ročníky.</div>
+        </div>
+
+        <div class="price-box vip">
+          <div>
+            <div class="price-label">VIP měsíční permanentka</div>
+            <div class="price-amount">1 300 Kč</div>
+          </div>
+          <div class="price-note">Zůstává beze změny! Nejvýhodnější volba pro pravidelný trénink.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRENÉŘI (AŽ POŠLEŠ DATA, DOPLNÍME) -->
+  <section id="treneri">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">Trenéři</h2>
+      </div>
+
+      <div class="coaches-grid">
+        <div class="coach-card">
+          <div class="coach-photo">Fotka trenéra</div>
+          <div class="coach-info">
+            <h3>Jméno trenéra</h3>
+            <span class="coach-role">Muay Thai / K1</span>
+            <p>Krátké info doplníme, až pošleš údaje.</p>
+          </div>
+        </div>
+
+        <div class="coach-card">
+          <div class="coach-photo">Fotka trenéra</div>
+          <div class="coach-info">
+            <h3>Jméno trenéra</h3>
+            <span class="coach-role">MMA</span>
+            <p>Krátké info doplníme, až pošleš údaje.</p>
+          </div>
+        </div>
+
+        <div class="coach-card">
+          <div class="coach-photo">Fotka trenéra</div>
+          <div class="coach-info">
+            <h3>Jméno trenéra</h3>
+            <span class="coach-role">Boxing</span>
+            <p>Krátké info doplníme, až pošleš údaje.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKTY -->
+  <section id="kontakty">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">Kontakty</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-details">
+          <div class="contact-row">
+            <strong>Adresa</strong>
+            16KA Bulldog Gym<br />
+            Mládežnická 1119, 293 01 Mladá Boleslav
+          </div>
+
+          <div class="contact-row">
+            <strong>Instagram</strong>
+            Doplníme přesný odkaz na jejich profil
+          </div>
+
+          <div class="contact-row">
+            <strong>Telefon / E-mail</strong>
+            Doplníme z další várky informací
+          </div>
+        </div>
+
+        <iframe
+          class="map-embed"
+          title="Mapa Bulldog Gym 16ka"
+          src="https://www.google.com/maps?q=Ml%C3%A1de%C5%BEnick%C3%A1+1119,+Mlad%C3%A1+Boleslav&output=embed"
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">&copy; 2026 Bulldog Gym 16ka Mladá Boleslav</div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+
+    menuBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+      });
+    });
+    
+    
+    
+    const HESLO = "67"; // <-- Tady si změň heslo na jaké chceš
+const lockScreen = document.getElementById("lockScreen");
+const lockInput = document.getElementById("lockInput");
+const lockError = document.getElementById("lockError");
+
+// Pokud už heslo zadal v rámci této návštěvy, rovnou odemkneme
+if (sessionStorage.getItem("unlocked") === "true") {
+  lockScreen.style.display = "none";
+} else {
+  document.body.style.overflow = "hidden"; // Zablokuje scrollování pod zámkem
+}
+
+function checkPassword() {
+  if (lockInput.value === HESLO) {
+    sessionStorage.setItem("unlocked", "true");
+    lockScreen.style.display = "none";
+    document.body.style.overflow = "";
+  } else {
+    lockError.style.display = "block";
+    lockInput.value = "";
+  }
+}
+
+// Umožní potvrdit heslo i klávesou Enter
+lockInput.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") checkPassword();
+});
+
+// Přepínání fotek v Hero slideshow každých 6 sekund
+const slides = document.querySelectorAll('.hero-slide');
+let currentSlide = 0;
+
+if (slides.length > 1) {
+  setInterval(() => {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add('active');
+  }, 6000);
+}
+
+
+
+const tabBtns = document.querySelectorAll('.tab-btn');
+const tabPanels = document.querySelectorAll('.tab-panel');
+
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabBtns.forEach(b => b.classList.remove('active'));
+    tabPanels.forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('day-' + btn.dataset.day).classList.add('active');
+  });
+});
+  </script>
+</body>
+</html>
